@@ -12,7 +12,7 @@ By the end of this module, you will:
 ---
 
 ## Prerequisites
-* **Edge Node:** Intel NUC provisioned per **[00-setup-nuc-baseline.md](./00-setup-nuc-baseline.md)** with local network connectivity and `video` group access configured.
+* **Edge Node:** Intel NUC provisioned per **[module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md)** with local network connectivity and `video` group access configured.
 * **Bench Peripherals (Connected Now):** Monitor, keyboard, and mouse plugged directly into the NUC.
 * **Mission Sensor:** One standard USB UVC webcam (unplugged at the start of Part 1 so you can observe live connection events).
 * **Workstation (Ready for Part 3):** A Mac on the same local network with its built-in Terminal app ready for SSH.
@@ -151,4 +151,4 @@ Write down the IPv4 address listed next to your active Ethernet or Wi-Fi interfa
 ---
 
 ## Next Module
-With the NUC running headlessly and accessible over SSH from your Mac, proceed to **[02-walk-telemetry-link.md](./02-walk-telemetry-link.md)** to launch the simulated pilot and pair real webcam captures with simulated GPS coordinates.
+With the NUC running headlessly and accessible over SSH from your Mac, proceed to **[module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md)** to launch the simulated pilot and pair real webcam captures with simulated GPS coordinates.

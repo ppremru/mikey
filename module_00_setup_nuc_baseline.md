@@ -102,4 +102,4 @@ groups | grep -w video
 ---
 
 ## Next Step
-With the Intel NUC provisioned and verified on your workbench, proceed to **[01-crawl-hardware-io.md](./01-crawl-hardware-io.md)** to connect the USB webcam and test isolated container I/O.
+With the Intel NUC provisioned and verified on your workbench, proceed to **[module_01_crawl_hardware_io.md](module_01_crawl_hardware_io.md)** to connect the USB webcam and test isolated container I/O.

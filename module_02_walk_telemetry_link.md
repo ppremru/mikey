@@ -15,7 +15,7 @@ By the end of this module, you will have:
 ---
 
 ## Prerequisites
-* **Edge Node:** Intel NUC running headlessly on your local network, accessed via SSH from your Mac (completed in **[01-crawl-hardware-io.md](./01-crawl-hardware-io.md)**).
+* **Edge Node:** Intel NUC running headlessly on your local network, accessed via SSH from your Mac (completed in **[module_01_crawl_hardware_io.md](module_01_crawl_hardware_io.md)**).
 * **Mission Sensor:** USB webcam plugged into `/dev/video0` on the NUC.
 
 ---
@@ -217,4 +217,4 @@ podman rm optical-payload flight-sim
 ---
 
 ## Next Module
-Right now, if the NUC reboots or loses power, neither container starts automatically—and if another USB video device is attached, `/dev/video0` might shift to `/dev/video1`. Proceed to **[03-run-resilience.md](./03-run-resilience.md)** to make the hardware naming and service startup completely automatic.
+Right now, if the NUC reboots or loses power, neither container starts automatically—and if another USB video device is attached, `/dev/video0` might shift to `/dev/video1`. Proceed to **[module_03_run_resilience.md](module_03_run_resilience.md)** to make the hardware naming and service startup completely automatic.

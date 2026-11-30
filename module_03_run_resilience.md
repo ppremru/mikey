@@ -11,9 +11,9 @@ In this final module, you will harden the NUC so that:
 ---
 
 ## Prerequisites
-* **Edge Node:** Intel NUC accessed headlessly over SSH from your Mac, with `localhost/optical-payload:latest` built and `/var/log/mission-logs` prepared in **[02-walk-telemetry-link.md](./02-walk-telemetry-link.md)**.
+* **Edge Node:** Intel NUC accessed headlessly over SSH from your Mac, with `localhost/optical-payload:latest` built and `/var/log/mission-logs` prepared in **[module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md)**.
 * **Mission Sensor:** USB webcam plugged into the NUC.
-* **Optional BIOS Setting:** If you enabled **After Power Failure → Power On** in **[00-setup-nuc-baseline.md](./00-setup-nuc-baseline.md)**, the NUC will boot automatically as soon as wall power returns.
+* **Optional BIOS Setting:** If you enabled **After Power Failure → Power On** in **[module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md)**, the NUC will boot automatically as soon as wall power returns.
 
 ---
 

@@ -71,7 +71,7 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 
 ## 3. Prerequisites
 
-* **Edge Node:** Intel NUC running Fedora Server or Fedora IoT, prepared according to **[00-setup-nuc-baseline.md](00-setup-nuc-baseline.md)**.
+* **Edge Node:** Intel NUC running Fedora Server or Fedora IoT, prepared according to **[module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md)**.
 * **Bench Peripherals (Setup & Crawl Stages Only):** Monitor, keyboard, and mouse connected directly to the NUC for initial local setup before transitioning to headless operation.
 * **Workstation (Walk & Run Stages):** A Mac (using the built-in Terminal app) or any computer on the same local network to connect to the NUC via SSH.
 * **Mission Sensor:** One standard USB UVC webcam plugged into an open USB port on the NUC.
@@ -83,7 +83,7 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 
 | Module | Stage | Mode | Focus |
 | :--- | :--- | :--- | :--- |
-| [00-setup-nuc-baseline.md](00-setup-nuc-baseline.md) | **Setup** | Direct (Monitor & Keyboard) | Install Fedora Linux on the NUC, update packages, configure `video` group access, and set BIOS power recovery. |
-| [01-crawl-hardware-io.md](01-crawl-hardware-io.md) | **Crawl** | Direct → Headless Transition | Inspect NUC buses, discover `/dev/video0`, capture a test image inside an isolated container, and transition to headless SSH from your Mac. |
-| [02-walk-telemetry-link.md](02-walk-telemetry-link.md) | **Walk** | Headless (SSH from Mac) | Build the internal `drone-net` bridge, launch the simulated pilot, and log geo-tagged webcam frames. |
-| [03-run-resilience.md](03-run-resilience.md) | **Run** | Headless (SSH from Mac) | Pin the webcam with a `udev` rule, configure Podman Quadlets, and run a power-loss recovery test. |
+| [module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md) | **Setup** | Direct (Monitor & Keyboard) | Install Fedora Linux on the NUC, update packages, configure `video` group access, and set BIOS power recovery. |
+| [module_01_crawl_hardware_io.md](module_01_crawl_hardware_io.md) | **Crawl** | Direct → Headless Transition | Inspect NUC buses, discover `/dev/video0`, capture a test image inside an isolated container, and transition to headless SSH from your Mac. |
+| [module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md) | **Walk** | Headless (SSH from Mac) | Build the internal `drone-net` bridge, launch the simulated pilot, and log geo-tagged webcam frames. |
+| [module_03_run_resilience.md](module_03_run_resilience.md) | **Run** | Headless (SSH from Mac) | Pin the webcam with a `udev` rule, configure Podman Quadlets, and run a power-loss recovery test. |
