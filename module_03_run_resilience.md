@@ -11,7 +11,7 @@ In this final module, you will harden the NUC so that:
 ---
 
 ## Prerequisites
-* **Edge Node:** Intel NUC accessed headlessly over SSH from your Mac, with `localhost/optical-payload:latest` built and `/var/log/mission-logs` prepared in **[module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md)**.
+* **Edge Node:** Intel NUC accessed headlessly over SSH from your Mac, with `~/edge-lab-build` and `/var/log/mission-logs` prepared in **[module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md)**.
 * **Mission Sensor:** USB webcam plugged into the NUC.
 * **Optional BIOS Setting:** If you enabled **After Power Failure → Power On** in **[module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md)**, the NUC will boot automatically as soon as wall power returns.
 
@@ -56,7 +56,14 @@ ls -l /dev/drone-camera
 
 Podman **Quadlets** let you define containers and networks as clean declarative files inside `/etc/containers/systemd/`. When the NUC boots, `systemd` automatically translates these files into native system services with full dependency ordering and restart supervision.
 
-### Step 2.1: Define the Network Quadlet (`drone-net.network`)
+### Step 2.1: Build the Container Image into Root Storage
+Because system-level Quadlets in `/etc/containers/systemd/` run as `root` at boot, build `localhost/optical-payload:latest` into root's Podman image store so `systemd` finds it immediately offline:
+
+```bash
+sudo podman build -t localhost/optical-payload:latest ~/edge-lab-build
+```
+
+### Step 2.2: Define the Network Quadlet (`drone-net.network`)
 Create the `drone-net` network definition so `systemd` ensures the virtual bridge exists before either container starts:
 
 ```bash
@@ -69,7 +76,7 @@ NetworkName=drone-net
 EOF
 ```
 
-### Step 2.2: Define the Mission Software Quadlet (`optical-payload.container`)
+### Step 2.3: Define the Mission Software Quadlet (`optical-payload.container`)
 Create the service definition for `optical-payload`. Notice that it maps `/dev/drone-camera` (the deterministic `udev` symlink) into `/dev/video0` inside the container, sets `CAMERA_DEVICE=/dev/video0`, and configures `Restart=always`:
 
 ```bash
@@ -85,6 +92,7 @@ ContainerName=optical-payload
 Network=drone-net.network
 AddDevice=/dev/drone-camera:/dev/video0
 GroupAdd=keep-groups
+SecurityLabelDisable=true
 Environment=CAMERA_DEVICE=/dev/video0
 Volume=/var/log/mission-logs:/data:Z
 
@@ -97,7 +105,7 @@ WantedBy=multi-user.target
 EOF
 ```
 
-### Step 2.3: Define the Simulated Pilot Quadlet (`flight-sim.container`)
+### Step 2.4: Define the Simulated Pilot Quadlet (`flight-sim.container`)
 Create the service definition for `flight-sim` with `After=optical-payload.service` so telemetry starts right after the listener socket is ready:
 
 ```bash
@@ -111,7 +119,7 @@ Requires=drone-net-network.service optical-payload.service
 Image=localhost/optical-payload:latest
 ContainerName=flight-sim
 Network=drone-net.network
-Exec=python3 -c 'import time; from pymavlink import mavutil; mav = mavutil.mavlink_connection("udpout:optical-payload:14550"); lat = 368508000; lon = -759779000; alt = 50000; print("[flight-sim] Broadcasting simulated MAVLink telemetry...", flush=True); exec("while True:\n mav.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_QUADROTOR, mavutil.mavlink.MAV_AUTOPILOT_GENERIC, 0, 0, 0)\n mav.mav.global_position_int_send(int(time.time() * 1000) % 1000000, lat, lon, alt, alt, 500, 0, 0, 0)\n lat += 150\n time.sleep(1)")'
+Exec=python3 /app/sim.py
 
 [Service]
 Restart=always
@@ -122,7 +130,7 @@ WantedBy=multi-user.target
 EOF
 ```
 
-### Step 2.4: Reload `systemd` and Start the Managed Stack
+### Step 2.5: Reload `systemd` and Start the Managed Stack
 Reload the `systemd` daemon so it generates the Quadlet service units, then start both services:
 
 ```bash

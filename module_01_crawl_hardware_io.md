@@ -82,12 +82,16 @@ Start a temporary Fedora container (`--rm` deletes the container automatically w
 ```bash
 podman run --rm -it \
   --device /dev/video0:/dev/video0 \
+  --group-add keep-groups \
+  --security-opt label=disable \
   -v ~/mission-logs:/data:Z \
   registry.fedoraproject.org/fedora:latest /bin/bash
 ```
 
 * **Why each flag matters:**
   * `--device /dev/video0:/dev/video0`: By default, containers are blocked from seeing host hardware. This flag maps only the webcam into the container while keeping all other host devices hidden.
+  * `--group-add keep-groups`: Passes your host `video` group membership into the rootless container so it can open `/dev/video0`.
+  * `--security-opt label=disable`: Prevents Fedora's SELinux container policy from blocking character device I/O on `/dev/video0`.
   * `-v ~/mission-logs:/data:Z`: Links the host's `~/mission-logs` folder to `/data` inside the container. The `:Z` suffix configures Fedora's SELinux label so the container has permission to write files into that host directory.
 
 ### Step 2.3: Snap a Test Image Inside the Container
@@ -114,7 +118,7 @@ ls -lh ~/mission-logs/test-frame.jpg
 
 * **Pass criteria:** `~/mission-logs/test-frame.jpg` exists on the NUC and has a non-zero file size (typically 15 KB–80 KB depending on lighting).
 * **Common troubleshooting:**
-  * *If `fswebcam` reports `Permission denied` on `/dev/video0`:* Verify your user account belongs to the `video` group (`groups`) or re-run the `podman run` command with `--group-add keep-groups`.
+  * *If `fswebcam` reports `Permission denied` on `/dev/video0`:* Verify your user account belongs to the `video` group (`groups`) and confirm both `--group-add keep-groups` and `--security-opt label=disable` were passed to `podman run`.
   * *If `fswebcam` cannot open `/data/test-frame.jpg`:* Confirm the `:Z` flag was included on the `-v ~/mission-logs:/data:Z` mount argument.
 
 ---

@@ -40,9 +40,9 @@ sudo chown -R $USER:$USER /var/log/mission-logs
 
 ---
 
-## Part 2: Build the Mission Payload Container Image
+## Part 2: Build the Mission Container Image
 
-Rather than installing `fswebcam` and Python libraries manually inside an interactive shell every time, package the mission software cleanly into a reusable container image.
+Rather than installing `fswebcam` and Python libraries manually inside an interactive shell every time, package both the mission payload script (`payload.py`) and the simulated flight controller script (`sim.py`) cleanly into a reusable container image.
 
 ### Step 2.1: Create a Working Build Directory
 Create a folder on the NUC to hold your build files:
@@ -117,8 +117,38 @@ while True:
 EOF
 ```
 
-### Step 2.3: Create the `Containerfile` and Build the Image
-Create a `Containerfile` based on Fedora that pre-installs `fswebcam` and `pymavlink`, then build the local image tagged `localhost/optical-payload:latest`:
+### Step 2.3: Create the Simulated Pilot Script (`sim.py`)
+Create `sim.py`, which simulates a drone flying a steady northward track at 50 meters altitude and broadcasts `HEARTBEAT` and `GLOBAL_POSITION_INT` MAVLink packets once per second to `optical-payload:14550`:
+
+```bash
+cat << 'EOF' > ~/edge-lab-build/sim.py
+import time
+from pymavlink import mavutil
+
+mav = mavutil.mavlink_connection("udpout:optical-payload:14550")
+lat = 368508000   # 36.8508000 N
+lon = -759779000  # -75.9779000 W
+alt = 50000       # 50.0 meters
+
+print("[flight-sim] Broadcasting simulated MAVLink telemetry...", flush=True)
+while True:
+    mav.mav.heartbeat_send(
+        mavutil.mavlink.MAV_TYPE_QUADROTOR,
+        mavutil.mavlink.MAV_AUTOPILOT_GENERIC,
+        0, 0, 0,
+    )
+    mav.mav.global_position_int_send(
+        int(time.time() * 1000) % 1000000,
+        lat, lon, alt, alt,
+        500, 0, 0, 0,
+    )
+    lat += 150
+    time.sleep(1)
+EOF
+```
+
+### Step 2.4: Create the `Containerfile` and Build the Image
+Create a `Containerfile` based on Fedora that pre-installs `fswebcam` and `pymavlink` and copies both scripts into `/app/`, then build the local image tagged `localhost/optical-payload:latest`:
 
 ```bash
 cat << 'EOF' > ~/edge-lab-build/Containerfile
@@ -130,6 +160,7 @@ RUN dnf install -y fswebcam python3-pip && \
 
 WORKDIR /app
 COPY payload.py /app/payload.py
+COPY sim.py /app/sim.py
 
 CMD ["python3", "/app/payload.py"]
 EOF
@@ -150,34 +181,20 @@ podman run -d \
   --network drone-net \
   --device /dev/video0:/dev/video0 \
   --group-add keep-groups \
+  --security-opt label=disable \
   -v /var/log/mission-logs:/data:Z \
   localhost/optical-payload:latest
 ```
 
 ### Step 3.2: Start the Simulated Pilot Container (`flight-sim`)
-Launch a second isolated container named `flight-sim` on the same `drone-net` network. It runs a lightweight open-source `pymavlink` emitter that simulates a drone flying a steady northward track at 50 meters altitude and sends `GLOBAL_POSITION_INT` packets directly to `optical-payload:14550`:
+Launch a second isolated container named `flight-sim` on the same `drone-net` network using `/app/sim.py`:
 
 ```bash
 podman run -d \
   --name flight-sim \
   --network drone-net \
   localhost/optical-payload:latest \
-  python3 -c '
-import time
-from pymavlink import mavutil
-
-mav = mavutil.mavlink_connection("udpout:optical-payload:14550")
-lat = 368508000   # 36.8508000 N
-lon = -759779000  # -75.9779000 W
-alt = 50000       # 50.0 meters
-
-print("[flight-sim] Broadcasting simulated MAVLink telemetry...", flush=True)
-while True:
-    mav.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_QUADROTOR, mavutil.mavlink.MAV_AUTOPILOT_GENERIC, 0, 0, 0)
-    mav.mav.global_position_int_send(int(time.time() * 1000) % 1000000, lat, lon, alt, alt, 500, 0, 0, 0)
-    lat += 150
-    time.sleep(1)
-'
+  python3 /app/sim.py
 ```
 
 ### Step 3.3: Inspect Logs & Geo-Tagged Output

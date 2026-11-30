@@ -33,6 +33,17 @@ Because there is no physical airframe or outdoor flight test on the workbench, t
                                                  └───────────────────┘
 ```
 
+#### Step-by-Step Mission Workflow
+```text
+1. Simulated Pilot (Software Container)
+   • Broadcasts GPS & Altitude every 1 second (MAVLink over UDP)
+
+2. Mission Software (Software Container)
+   • Listens for and stores the latest GPS position
+   • Captures a photo from the Real USB Webcam (/dev/video0)
+   • Saves the photo + matching GPS coordinates to local storage
+```
+
 * **The Edge Node (The NUC):** Runs Fedora Linux and acts as the drone's onboard mission computer. You start by working directly on the NUC with a monitor and keyboard attached, then disconnect them to administer the node headlessly over SSH—mirroring how real field hardware is provisioned on the bench before deployment.
 * **The Real USB Webcam:** Plugged into the NUC's USB port (`/dev/video0`, later pinned to `/dev/drone-camera`), standing in for the drone's downward-facing survey camera.
 * **The Simulated Pilot:** A software container running on the NUC that pretends the drone is flying a pattern, broadcasting fake GPS coordinates and altitude every second using **MAVLink** (the standard messaging language drones speak) over **UDP** (a fast, internal network packet stream).
