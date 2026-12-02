@@ -1,67 +1,67 @@
 # Red Hat Enterprise Linux (RHEL) Hands-On Learning Path
 
-## Why Use This Before Touching the NUC?
+## Overview
 
-Because **Fedora Linux** is the upstream foundation for **Red Hat Enterprise Linux (RHEL)**, the commands, container tools (`podman`), security policies (`SELinux`), and service managers (`systemd` / Quadlets) you use in this lab work the exact same way on both systems.
+Because **Fedora Linux** is the upstream foundation for **Red Hat Enterprise Linux (RHEL)**, the commands, container tools (`podman`), security policies (`SELinux`), and service managers (`systemd` / Quadlets) you practice here apply directly to both Fedora and RHEL.
 
-If you feel overwhelmed about where to begin, start here instead of on the physical hardware. Red Hat provides **free, 15–30 minute browser-based labs** that open a real Linux terminal right in your web browser—no local installation, virtual machines, or credit card required.
+Red Hat provides **free, short, browser-based interactive labs** (typically 15–30 minutes each) that open a real Linux terminal right in your web browser—no local installation, virtual machines, or setup required. Take 15 minutes here and there to try a single lab at your own pace.
 
----
+## Step 1: Create a Free Red Hat Login
 
-## Step 1: What to Do Right Now (Your First 15 Minutes)
+To launch the browser-based terminals, sign up for a free Red Hat Developer login (no credit card or software download required):
 
-1. **Create a Free Login:** Go to <https://developers.redhat.com/> and sign up for a free Red Hat Developer account. *(Ignore any prompts about downloading RHEL ISOs or managing subscriptions—you only need the basic login to launch browser terminals, and your NUC runs Fedora).*
-2. **Open the Linux Interactive Tutorials:** Go to <https://developers.redhat.com/learn/linux>.
-3. **Run One Short Lab:** Pick any single 15-minute beginner exercise on basic Linux commands or troubleshooting and complete it in your browser.
-4. **Move to the NUC:** Once you have typed a few commands in a live terminal and seen how Linux responds, close the browser tab and start [**module_00_setup_nuc_baseline.md**](module_00_setup_nuc_baseline.md).
+* **Red Hat Developer Portal:** <https://developers.redhat.com/>
 
----
+## Step 2: Interactive Lab Portals (Main Hubs)
 
-## Step 2: Bookmark These Three Lab Hubs (For Reference)
+Bookmark these three official entry points to browse short, self-paced terminal labs:
 
-Whenever you want extra practice while working through the lab, use these three entry points:
+1. **Red Hat Interactive Labs Hub:** <https://www.redhat.com/en/interactive-labs>
+   * Main catalog of browser-based, step-by-step hands-on labs across RHEL, containers, and Linux administration.
+2. **Red Hat Developer — RHEL Learning Portal:** <https://developers.redhat.com/learn/rhel>
+   * Curated learning paths and short interactive tutorials focused on RHEL administration, containers, and image mode.
+3. **Red Hat Developer — Learn Linux Interactive Tutorials:** <https://developers.redhat.com/learn/linux>
+   * Bite-sized, single-topic browser labs covering Linux fundamentals, firewalls, and system roles.
 
-1. **Red Hat Developer — Learn Linux Interactive Tutorials:** <https://developers.redhat.com/learn/linux>
-   * Bite-sized, single-topic browser labs covering Linux fundamentals, permissions, and basic troubleshooting.
-2. **Red Hat Interactive Labs Hub:** <https://www.redhat.com/en/interactive-labs>
-   * Main catalog of browser-based, step-by-step hands-on labs across RHEL, containers (`podman`), and system administration.
-3. **Red Hat Developer — RHEL Learning Portal:** <https://developers.redhat.com/learn/rhel>
-   * Guided interactive tutorials focused on RHEL administration, containers, and image mode.
+## Step 3: Recommended Lab Progression (15–30 Minutes at a Time)
 
----
+Work through these four stages whenever you have a spare 15–30 minutes:
 
-## Step 3: Optional Lab Progression (Matched to Modules 01–04)
+### Stage 1: Core Linux & RHEL Foundations
+*Best if you want a quick, low-pressure warm-up on standard Linux command-line tasks and troubleshooting.*
 
-You do **not** need to complete all of these before starting on your NUC. Come back to specific stages only when you want extra practice alongside a module:
+* **RHEL Getting Started & Command-Line Labs:** <https://developers.redhat.com/products/rhel/getting-started>
+  * Guided interactive demos and basic command-line troubleshooting exercises in a live browser terminal.
+* **Featured Red Hat Enterprise Linux Labs:** <https://www.redhat.com/en/interactive-labs>
+  * Filter by **Red Hat Enterprise Linux** to pick short, 15–30 minute diagnostic and system administration scenarios.
 
-### Stage 1: Core Linux Foundations (Before Module 00)
-*Best if you are brand new to the Linux command line.*
-
-* **Learn Linux Interactive Tutorials:** <https://developers.redhat.com/learn/linux>
-  * Practice navigating directories, checking system status, and reading log files in a safe browser terminal.
-* **Red Hat Enterprise Linux Troubleshooting Labs:** <https://www.redhat.com/en/interactive-labs> *(Filter by Red Hat Enterprise Linux)*
-  * Practice diagnosing real Linux system and service issues directly in a live terminal.
-
-### Stage 2: Containers & Base Images (`podman`) (Alongside Modules 01 & 02)
-*Connects to **Modules 01 & 02**, where you build `Containerfile` definitions and isolate workloads with Podman.*
+### Stage 2: Containers & Universal Base Images (`podman`)
+*Introduces building container images and isolating applications with Podman.*
 
 * **RHEL Container & Universal Base Image (UBI) Tutorials:** <https://developers.redhat.com/learn/rhel>
-  * Learn how container images are built using `Containerfile` and `podman`, similar to building `localhost/optical-payload:latest`.
+  * Learn how to build container images (`ubi9` / `ubi10`) using a `Containerfile` and `podman`.
 * **Interactive Container Labs:** <https://www.redhat.com/en/interactive-labs>
-  * Short browser walkthroughs covering container architecture, image builds, and runtime isolation.
+  * Short browser walkthroughs covering `podman` runtime isolation, port mapping, and container management.
 
-### Stage 3: System Configuration & Automation (Alongside Module 03)
-*Builds on **Module 03**, showing how Linux automates repeatable system configuration.*
+### Stage 3: System Configuration & Automation
+*Shows how Linux automates repeatable system settings instead of manual one-off edits.*
 
 * **RHEL System Roles & Firewall Tutorials:** <https://developers.redhat.com/learn/linux>
-  * Practice applying repeatable system configurations without manual drift.
+  * Practice applying repeatable system configurations cleanly from the command line.
 * **Image Builder & System Configuration Tutorials:** <https://developers.redhat.com/learn/rhel>
-  * Define repeatable Linux system blueprints and images.
+  * Define repeatable system blueprints and custom OS images.
 
-### Stage 4: Future Fleet Scaling — Image Mode (`bootc`) (Skip Until Module 04)
-*Only relevant later when you explore **Module 04 (`module_04_future_fleet_management.md`)** for multi-node fleet updates.*
+### Stage 4: Image Mode for RHEL (`bootc`)
+*Explores immutable, container-native operating systems and atomic updates.*
 
-* **Image Mode for Red Hat Enterprise Linux (`bootc`) Labs:** <https://www.redhat.com/en/interactive-labs>
-  * Hands-on browser labs using `bootc` tools to build and update an immutable Linux host.
-* **Image Mode (`bootc`) Tutorials:** <https://developers.redhat.com/learn/rhel>
-  * Walk through creating and testing a `bootc` OS image locally before deploying to edge hardware.
+* **Image Mode for RHEL Interactive Labs:** <https://www.redhat.com/en/interactive-labs>
+  * Search for **Image Mode** or **`bootc`** in the lab catalog for a 20-minute walkthrough on building, deploying, and updating an immutable Linux host.
+* **Image Mode (`bootc`) Guides:** <https://developers.redhat.com/learn/rhel>
+  * Step-by-step tutorials on creating and testing a bootable container OS image.
+
+## Optional: Practice in the Cloud Sandbox
+
+If you want a temporary Linux environment in the cloud to experiment with your own commands and container files in a browser:
+
+* **Red Hat Developer Sandbox:** <https://developers.redhat.com/developer-sandbox>
+  * Provides free, temporary browser-based sandbox access without local installation.
