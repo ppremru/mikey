@@ -29,7 +29,7 @@ Keep the host OS stable while updating the mission application (`optical-payload
 
 ### Idea 3: Declarative Fleet Orchestration (Flight Control / Mender / K3s)
 Introduce a central control plane running on a laptop or cloud VM that tracks node health, hardware inventory, and desired state across multiple edge devices.
-* **Red Hat Flight Control / Edge Manager:** Lightweight declarative fleet management purpose-built for `bootc` and Podman Quadlet devices—ideal for managing Linux edge nodes without the memory overhead of full Kubernetes.
+* **Flight Control / Edge Manager:** Lightweight declarative fleet management purpose-built for `bootc` and Podman Quadlet devices—ideal for managing Linux edge nodes without the memory overhead of full Kubernetes.
 * **Lightweight Kubernetes (K3s / MicroShift):** Useful if future missions require scheduling dynamic workloads across multiple clustered compute modules on a larger platform.
 
 ### Idea 4: Asynchronous Mission Data Offload Pipeline
