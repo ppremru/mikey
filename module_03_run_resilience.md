@@ -105,6 +105,8 @@ WantedBy=multi-user.target
 EOF
 ```
 
+*(Note: Because `optical-payload.service` runs as a system `systemd` service, it seamlessly appends to your existing `/var/log/mission-logs/sortie.jsonl` file while writing newly captured frames under `root:root` ownership.)*
+
 ### Step 2.4: Define the Simulated Pilot Quadlet (`flight-sim.container`)
 Create the service definition for `flight-sim` with `After=optical-payload.service` so telemetry starts right after the listener socket is ready:
 

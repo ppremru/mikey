@@ -1,5 +1,8 @@
 # Tactical Edge Node Lab: Autonomous Mission Computer Simulation
 
+> **New to Linux or Containers? Start with Low-Pressure Experimentation**
+> If you want a quick, risk-free warm-up before touching the Intel NUC, check out **[red_hat_rhel_hands_on_learning_path.md](red_hat_rhel_hands_on_learning_path.md)**. It links to free, 15–30 minute Red Hat interactive labs that run right in your web browser—no cost and no local Fedora installation required. You don't need to master everything there first; treat those labs as a sandbox to experiment, and rely on hands-on repetition in **Modules 00–03** to build real muscle memory.
+
 ## 1. The Operational Scenario & Environment
 
 ### What We Are Mimicking
@@ -82,6 +85,7 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 
 ## 3. Prerequisites
 
+* **Optional Warm-Up:** Try a few free, browser-based introductory labs in **[red_hat_rhel_hands_on_learning_path.md](red_hat_rhel_hands_on_learning_path.md)** to get comfortable with Linux commands and containers before starting on hardware.
 * **Edge Node:** Intel NUC running Fedora Server or Fedora IoT, prepared according to **[module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md)**.
 * **Bench Peripherals (Setup & Crawl Stages Only):** Monitor, keyboard, and mouse connected directly to the NUC for initial local setup before transitioning to headless operation.
 * **Workstation (Walk & Run Stages):** A Mac (using the built-in Terminal app) or any computer on the same local network to connect to the NUC via SSH.
@@ -94,6 +98,7 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 
 | Module | Stage | Mode | Focus |
 | :--- | :--- | :--- | :--- |
+| [red_hat_rhel_hands_on_learning_path.md](red_hat_rhel_hands_on_learning_path.md) | **Optional Prep** | Browser (No Install) | Free, 15–30 minute introductory Red Hat interactive labs for experimenting with RHEL commands, containers, and `bootc`. |
 | [module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md) | **Setup** | Direct (Monitor & Keyboard) | Install Fedora Linux on the NUC, update packages, configure `video` group access, and set BIOS power recovery. |
 | [module_01_crawl_hardware_io.md](module_01_crawl_hardware_io.md) | **Crawl** | Direct → Headless Transition | Inspect NUC buses, discover `/dev/video0`, capture a test image inside an isolated container, and transition to headless SSH from your Mac. |
 | [module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md) | **Walk** | Headless (SSH from Mac) | Build the internal `drone-net` bridge, launch the simulated pilot, and log geo-tagged webcam frames. |
