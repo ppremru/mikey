@@ -41,6 +41,6 @@ Build a third container (`data-courier`) on each NUC that watches `/var/log/miss
 ## Suggested Mini-Lab Progression (When Ready)
 If you decide to build a follow-on **Fleet Lab** later, consider this three-step progression using your existing NUC plus one or two virtual machines (or a second NUC) to simulate a multi-node fleet:
 
-1. **Fleet Step 1 (Registry & Auto-Update):** Host a local container registry on your Mac, enable `AutoUpdate=registry` in your NUC's Quadlet file, push a v2 `optical-payload` image, and watch the NUC update itself automatically.
+1. **Fleet Step 1 (Registry & Auto-Update):** Host a local container registry on your Windows workstation (or a separate VM), enable `AutoUpdate=registry` in your NUC's Quadlet file, push a v2 `optical-payload` image, and watch the NUC update itself automatically.
 2. **Fleet Step 2 (`bootc` Image Conversion):** Convert your Fedora Server configuration (`99-drone-camera.rules` + Quadlets) into a `fedora-bootc` image so any new NUC can be flashed and deployed identically.
 3. **Fleet Step 3 (Multi-Node Control Plane):** Spin up two simulated edge nodes alongside your physical NUC, enroll all three into a central fleet controller, and execute a staged canary rollout across the fleet.

@@ -11,7 +11,7 @@ In this final module, you will harden the NUC so that:
 ---
 
 ## Prerequisites
-* **Edge Node:** Intel NUC accessed headlessly over SSH from your Mac, with `~/edge-lab-build` and `/var/log/mission-logs` prepared in **[module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md)**.
+* **Edge Node:** Intel NUC accessed headlessly over SSH from your Windows PC, with `~/edge-lab-build` and `/var/log/mission-logs` prepared in **[module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md)**.
 * **Mission Sensor:** USB webcam plugged into the NUC.
 * **Optional BIOS Setting:** If you enabled **After Power Failure → Power On** in **[module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md)**, the NUC will boot automatically as soon as wall power returns.
 
@@ -148,19 +148,19 @@ sudo systemctl status optical-payload.service flight-sim.service --no-pager
 Now verify that the NUC recovers autonomously from a hard power cut with no monitor, keyboard, or human login required to start the mission stack.
 
 ### Step 3.1: Note the Latest Log Entry Before Power Cut
-From your Mac SSH terminal, record the timestamp of the most recent entry in `sortie.jsonl`:
+From your Windows SSH terminal, record the timestamp of the most recent entry in `sortie.jsonl`:
 
 ```bash
 tail -n 2 /var/log/mission-logs/sortie.jsonl
 ```
 
 ### Step 3.2: Cut and Restore Power to the NUC
-1. Walk over to the NUC and **unplug the DC power barrel** from the back of the unit (simulating a sudden battery loss). Your Mac SSH session will freeze or disconnect.
+1. Walk over to the NUC and **unplug the DC power barrel** from the back of the unit (simulating a sudden battery loss). Your Windows SSH session will freeze or disconnect.
 2. Wait **10 seconds**, then plug the power cord back into the NUC. *(If you did not enable BIOS auto-power-on in Module 00, press the physical power button once.)*
 3. Wait roughly **45–60 seconds** for Fedora Linux to boot headlessly.
 
 ### Step 3.3: Verify Autonomous Recovery Over SSH
-Reconnect from your Mac Terminal (`ssh <your-nuc-user>@<nuc-ip-address>`) and verify all three layers of recovery:
+Reconnect from Windows Terminal or PowerShell (`ssh <your-nuc-user>@<nuc-ip-address>`) and verify all three layers of recovery:
 
 ```bash
 # 1. Confirm udev recreated the deterministic camera symlink

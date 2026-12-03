@@ -1,7 +1,7 @@
 # Module 02 (Walk): Inter-Container Telemetry & Geo-Tagged Capture
 
 ## Objective
-Now that the NUC is operating headlessly over SSH from your Mac and can read `/dev/video0` inside a container, introduce the second half of the onboard architecture: the **Simulated Pilot**.
+Now that the NUC is operating headlessly over SSH from your Windows PC and can read `/dev/video0` inside a container, introduce the second half of the onboard architecture: the **Simulated Pilot**.
 
 In this module, you will run two separate containers that communicate over a private internal network (`drone-net`), stamp real webcam photographs with simulated GPS coordinates and altitude, and test **Outcome 1 (Fault Containment)** by unplugging the webcam mid-mission.
 
@@ -15,7 +15,7 @@ By the end of this module, you will have:
 ---
 
 ## Prerequisites
-* **Edge Node:** Intel NUC running headlessly on your local network, accessed via SSH from your Mac (completed in **[module_01_crawl_hardware_io.md](module_01_crawl_hardware_io.md)**).
+* **Edge Node:** Intel NUC running headlessly on your local network, accessed via SSH from your Windows PC (completed in **[module_01_crawl_hardware_io.md](module_01_crawl_hardware_io.md)**).
 * **Mission Sensor:** USB webcam plugged into `/dev/video0` on the NUC.
 
 ---
@@ -214,7 +214,7 @@ ls -lh /var/log/mission-logs/frames/
 Test whether separating the pilot and camera workloads prevents a physical sensor disconnect from bringing down the entire mission stack:
 
 1. Walk over to the NUC and **physically unplug the USB webcam** while both containers are running.
-2. Wait 10 seconds, then check the container status and logs from your Mac SSH session:
+2. Wait 10 seconds, then check the container status and logs from your Windows SSH session:
    ```bash
    podman ps
    podman logs --tail 5 optical-payload

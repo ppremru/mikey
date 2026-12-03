@@ -79,7 +79,7 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 #### Outcome 3: Unattended Boot & Power-Loss Recovery
 * **The Goal:** When power is cut and restored to the NUC, the operating system automatically recognizes the USB webcam under a consistent device name, starts the simulated pilot and camera containers in the proper order, and resumes logging geo-tagged imagery upon boot without manual startup commands.
 * **What this demonstrates:** Persistent hardware naming with `udev` rules (`/dev/drone-camera`) and declarative service supervision using `systemd` and Podman Quadlets.
-* **Verification test:** Power-cycle the NUC mid-mission without any display or keyboard attached, log back in over SSH from your Mac after boot, and verify that both services started automatically and resumed writing new geo-tagged frames without manual commands.
+* **Verification test:** Power-cycle the NUC mid-mission without any display or keyboard attached, log back in over SSH from your Windows PC after boot, and verify that both services started automatically and resumed writing new geo-tagged frames without manual commands.
 
 ---
 
@@ -88,7 +88,7 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 * **Optional Warm-Up:** Try the free, browser-based introductory path in **[fedora_linux_day_1.md](fedora_linux_day_1.md)** to get comfortable with basic Linux command-line navigation before starting on hardware.
 * **Edge Node:** Intel NUC running Fedora Server or Fedora IoT, prepared according to **[module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md)**.
 * **Bench Peripherals (Setup & Crawl Stages Only):** Monitor, keyboard, and mouse connected directly to the NUC for initial local setup before transitioning to headless operation.
-* **Workstation (Walk & Run Stages):** A Mac (using the built-in Terminal app) or any computer on the same local network to connect to the NUC via SSH.
+* **Workstation (Walk & Run Stages):** A Windows PC (using the built-in Windows Terminal or PowerShell) or any computer on the same local network to connect to the NUC via SSH.
 * **Mission Sensor:** One standard USB UVC webcam plugged into an open USB port on the NUC.
 * **How to Use This Repository:** Keep this repository open in a browser to read the instructions while running the commands on the NUC—or clone it directly onto the NUC (`git clone <repo-url>`) to reference the files locally.
 
@@ -100,7 +100,8 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 | :--- | :--- | :--- | :--- |
 | [fedora_linux_day_1.md](fedora_linux_day_1.md) | **Optional Prep** | Browser (No Install) | Plain-English Linux reading and a zero-login browser terminal for practicing basic command-line navigation at your own pace. |
 | [module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md) | **Setup** | Direct (Monitor & Keyboard) | Install Fedora Linux on the NUC, update packages, configure `video` group access, and set BIOS power recovery. |
-| [module_01_crawl_hardware_io.md](module_01_crawl_hardware_io.md) | **Crawl** | Direct → Headless Transition | Inspect NUC buses, discover `/dev/video0`, capture a test image inside an isolated container, and transition to headless SSH from your Mac. |
-| [module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md) | **Walk** | Headless (SSH from Mac) | Build the internal `drone-net` bridge, launch the simulated pilot, and log geo-tagged webcam frames. |
-| [module_03_run_resilience.md](module_03_run_resilience.md) | **Run** | Headless (SSH from Mac) | Pin the webcam with a `udev` rule, configure Podman Quadlets, and run a power-loss recovery test. |
+| [module_01_crawl_hardware_io.md](module_01_crawl_hardware_io.md) | **Crawl** | Direct → Headless Transition | Inspect NUC buses, discover `/dev/video0`, capture a test image inside an isolated container, and transition to headless SSH from your Windows PC. |
+| [module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md) | **Walk** | Headless (SSH from Windows) | Build the internal `drone-net` bridge, launch the simulated pilot, and log geo-tagged webcam frames. |
+| [module_03_run_resilience.md](module_03_run_resilience.md) | **Run** | Headless (SSH from Windows) | Pin the webcam with a `udev` rule, configure Podman Quadlets, and run a power-loss recovery test. |
 | [module_04_future_fleet_management.md](module_04_future_fleet_management.md) | **Future (Phase 2)** | Multi-Node / Fleet | Architectural roadmap for scaling from one NUC to centrally managed edge fleets using `bootc`, `podman auto-update`, and declarative controllers. |
+| [module_05_elegoo_hardware_bridge.md](module_05_elegoo_hardware_bridge.md) | **Optional Hardware** | Bench + Headless NUC | Replace `sim.py` with a physical **Elegoo UNO R3 + HC-SR04 ultrasonic sensor** streaming real altitude over USB serial (`/dev/flight-controller`). |

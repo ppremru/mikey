@@ -1,13 +1,13 @@
 # Module 01 (Crawl): Hardware Reconnaissance & Single-Sensor I/O
 
 ## Objective
-Before introducing simulated drone telemetry or automated background services, establish how Fedora Linux discovers a physical USB peripheral and how an isolated container reads from that hardware safely. You will perform this module directly at the NUC with a monitor and keyboard attached, then transition the NUC to headless remote administration over SSH from your Mac.
+Before introducing simulated drone telemetry or automated background services, establish how Fedora Linux discovers a physical USB peripheral and how an isolated container reads from that hardware safely. You will perform this module directly at the NUC with a monitor and keyboard attached, then transition the NUC to headless remote administration over SSH from your Windows PC.
 
 By the end of this module, you will:
 1. Locate the physical USB webcam's device file (`/dev/video0`) using host-level Linux diagnostic tools.
 2. Pass only that camera device into a temporary, isolated Fedora container.
 3. Capture a real `.jpg` photograph from inside the container and confirm it saves to the NUC's local filesystem.
-4. Disconnect the monitor, keyboard, and mouse, and log back into the NUC headlessly over SSH from a Mac.
+4. Disconnect the monitor, keyboard, and mouse, and log back into the NUC headlessly over SSH from a Windows PC.
 
 ---
 
@@ -15,7 +15,7 @@ By the end of this module, you will:
 * **Edge Node:** Intel NUC provisioned per **[module_00_setup_nuc_baseline.md](module_00_setup_nuc_baseline.md)** with local network connectivity and `video` group access configured.
 * **Bench Peripherals (Connected Now):** Monitor, keyboard, and mouse plugged directly into the NUC.
 * **Mission Sensor:** One standard USB UVC webcam (unplugged at the start of Part 1 so you can observe live connection events).
-* **Workstation (Ready for Part 3):** A Mac on the same local network with its built-in Terminal app ready for SSH.
+* **Workstation (Ready for Part 3):** A Windows 10 or Windows 11 PC on the same local network with **Windows Terminal** or **PowerShell** ready for SSH.
 
 ---
 
@@ -123,7 +123,7 @@ ls -lh ~/mission-logs/test-frame.jpg
 
 ---
 
-## Part 3: Transition to Headless Administration (SSH from Mac)
+## Part 3: Transition to Headless Administration (SSH from Windows)
 
 Now that the physical webcam is verified directly on the bench, remove the monitor, keyboard, and mouse so the NUC operates like a sealed onboard computer.
 
@@ -138,11 +138,11 @@ sudo systemctl status sshd --no-pager
 
 Write down the IPv4 address listed next to your active Ethernet or Wi-Fi interface (for example, `192.168.1.42`).
 
-### Step 3.2: Disconnect Bench Peripherals and Connect from the Mac
+### Step 3.2: Disconnect Bench Peripherals and Connect from Windows
 1. Unplug the **monitor, keyboard, and mouse** from the NUC. Leave only the power cord, network cable (if wired), and USB webcam connected.
-2. On the **Mac**, open the built-in **Terminal** app (`Cmd + Space`, type `Terminal`, press `Enter`).
+2. On your **Windows PC**, open **Windows Terminal** or **PowerShell** (press `Win + X` and select **Terminal** or **PowerShell**).
 3. Connect to the NUC over SSH using your NUC username and the IP address from Step 3.1:
-   ```bash
+   ```powershell
    ssh <your-nuc-user>@<nuc-ip-address>
    ```
 4. Accept the host fingerprint prompt (`yes`) and enter your password.
@@ -155,4 +155,4 @@ Write down the IPv4 address listed next to your active Ethernet or Wi-Fi interfa
 ---
 
 ## Next Module
-With the NUC running headlessly and accessible over SSH from your Mac, proceed to **[module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md)** to launch the simulated pilot and pair real webcam captures with simulated GPS coordinates.
+With the NUC running headlessly and accessible over SSH from your Windows PC, proceed to **[module_02_walk_telemetry_link.md](module_02_walk_telemetry_link.md)** to launch the simulated pilot and pair real webcam captures with simulated GPS coordinates.

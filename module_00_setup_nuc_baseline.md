@@ -12,7 +12,7 @@ By the end of this setup guide, you will have:
 ---
 
 ## Workbench Plan & Hardware Checklist
-Start with all peripherals connected directly to the NUC on your desk. You will keep the monitor, keyboard, and mouse attached through **Module 01 (Crawl)** before transitioning to headless remote administration from your Mac.
+Start with all peripherals connected directly to the NUC on your desk. You will keep the monitor, keyboard, and mouse attached through **Module 01 (Crawl)** before transitioning to headless remote administration from your Windows PC.
 
 * **Compute Node:** Intel NUC (`x86_64`) with an internal NVMe or SSD drive.
 * **Installation Media:** USB flash drive (8 GB or larger) loaded with the **Fedora Server** (recommended) or **Fedora IoT** installer ISO.
@@ -24,7 +24,7 @@ Start with all peripherals connected directly to the NUC on your desk. You will 
 
 ## Step 1: Install Fedora Linux on the Intel NUC
 
-1. **Create the Bootable Installer:** On your workstation, flash the Fedora Server (or Fedora IoT) ISO onto your USB flash drive using Fedora Media Writer, balenaEtcher, or `dd`.
+1. **Create the Bootable Installer:** On your Windows workstation, flash the Fedora Server (or Fedora IoT) ISO onto your USB flash drive using Fedora Media Writer or balenaEtcher.
 2. **Boot from USB:** Plug the USB installer into the NUC, power it on, and press `F10` repeatedly during startup to open the Intel NUC Boot Menu. Select your USB flash drive.
 3. **Configure Installation Options:**
    * **Installation Destination:** Select the NUC's internal NVMe/SSD drive.
