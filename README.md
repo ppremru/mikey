@@ -105,3 +105,13 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 | [module_03_run_resilience.md](module_03_run_resilience.md) | **Run** | Headless (SSH from Windows) | Pin the webcam with a `udev` rule, configure Podman Quadlets, and run a power-loss recovery test. |
 | [module_04_future_fleet_management.md](module_04_future_fleet_management.md) | **Future (Phase 2)** | Multi-Node / Fleet | Architectural roadmap for scaling from one NUC to centrally managed edge fleets using `bootc`, `podman auto-update`, and declarative controllers. |
 | [module_05_elegoo_hardware_bridge.md](module_05_elegoo_hardware_bridge.md) | **Optional Hardware** | Bench + Headless NUC | Replace `sim.py` with a physical **Elegoo UNO R3 + HC-SR04 ultrasonic sensor** streaming real altitude over USB serial (`/dev/flight-controller`). |
+
+---
+
+## Architecture Reference
+
+### Iteration 1: NUC Baseline & Simulated Telemetry (No UNO)
+![Iteration 1 Pipeline](recipe_iteration_1.svg)
+
+### Iteration 2: Hardware-in-the-Loop (Elegoo UNO R3 + HC-SR04)
+![Iteration 2 Pipeline](recipe_iteration_2.svg
