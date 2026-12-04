@@ -111,7 +111,7 @@ By the end of this lab, the NUC is configured to operate as a self-contained, fi
 ## Architecture Reference
 
 ### Iteration 1: NUC Baseline & Simulated Telemetry (No UNO)
-![Iteration 1 Pipeline](recipe_iteration_1.svg)
+![Iteration 1 Pipeline](recipe_iteration_1.png)
 
 ### Iteration 2: Hardware-in-the-Loop (Elegoo UNO R3 + HC-SR04)
-![Iteration 2 Pipeline](recipe_iteration_2.svg
+![Iteration 2 Pipeline](recipe_iteration_2.png)
